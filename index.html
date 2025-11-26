@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة المبيعات والمخزون - تقرير المشروع</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- header للهاتف -->
+    <div class="mobile-header">
+        <button class="menu-toggle" onclick="toggleSidebar()">
+            <span class="menu-icon">☰</span>
+        </button>
+        <div class="mobile-header-title">نظام المبيعات والمخزون</div>
+        <button class="theme-toggle" onclick="toggleTheme()">
+            <span class="theme-icon">🌙</span>
+        </button>
+    </div>
+
+    <div class="sidebar" id="sidebar">
+        <div class="logo">
+            <div class="logo-icon">💼</div>
+            <span>نظام المبيعات والمخزون</span>
+        </div>
+
+        <div class="theme-toggle-sidebar" onclick="toggleTheme()">
+            <span class="theme-icon">🌙</span>
+            <span>تبديل الوضع</span>
+        </div>
+
+        <div class="menu-section">
+            <div class="menu-title">أقسام التقرير</div>
+            <a href="#overview" class="menu-item active" onclick="setActive(this)">
+                <span>📌</span> نبذة عامة
+            </a>
+            <a href="#admin" class="menu-item" onclick="setActive(this)">
+                <span>🧑‍💼</span> حساب المدير العام
+            </a>
+            <a href="#storekeeper" class="menu-item" onclick="setActive(this)">
+                <span>📦</span> حساب أمين المخزن
+            </a>
+            <a href="#marketer" class="menu-item" onclick="setActive(this)">
+                <span>📊</span> حساب المسوق
+            </a>
+            <a href="#tech" class="menu-item" onclick="setActive(this)">
+                <span>🛠️</span> التقنيات المستخدمة
+            </a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="container">
+            <h1>تقرير نظام إدارة المبيعات والمخزون</h1>
+            <p class="welcome-text">
+                هذا التقرير يقدّم عرضاً بصرياً لمزايا ومكونات نظام إدارة المبيعات والمخزون المبني بإطار Laravel،
+
+            </p>
+
+            <hr class="section-separator">
+
+            <!-- نبذة عامة -->
+            <section id="overview" class="info-section">
+                <h2>نبذة عامة عن المشروع</h2>
+                <div class="info-grid info-grid-single">
+                    <div class="info-card">
+                        <div class="info-icon">📌</div>
+                        <h3>وصف النظام</h3>
+                        <p>
+                            نظام إدارة المبيعات والمخزون هو تطبيق ويب متكامل مبني بإطار عمل Laravel، يهدف إلى تسهيل
+                            عمليات إدارة المنتجات والمبيعات والمخزون للمسوقين والمحلات التجارية. يوفر النظام واجهة
+                            مستخدم عصرية وسهلة الاستخدام مع دعم كامل للغة العربية، ويتميز بنظام صلاحيات متعدد المستويات
+                            يشمل المدير العام، أمين المخزن، والمسوقين.
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">🧾</div>
+                        <h3>الفواتير والتقارير</h3>
+                        <p>
+                            يدعم النظام إدارة الفواتير بشكل احترافي مع إمكانية تصديرها بصيغة PDF، بالإضافة إلى نظام
+                            متقدم
+                            لإدارة ديون المحلات ومتابعة المدفوعات، وتقارير تفصيلية عن المبيعات والأرباح والمخزون لكل
+                            مسوق، مع واجهة متجاوبة تعمل بكفاءة على جميع الأجهزة.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="section-separator">
+
+            <!-- الحسابات الرئيسية -->
+            <div class="lectures-grid">
+                <!-- المدير العام -->
+                <div class="lecture-card" id="admin">
+                    <div class="lecture-header">
+                        <h2>حساب المدير العام<br><span class="subtitle-en">(Admin)</span></h2>
+                        <h3>إدارة شاملة للنظام</h3>
+                    </div>
+                    <div class="lecture-content">
+                        <div class="lecture-description">
+                            <p><strong>إدارة المنتجات</strong></p>
+                            <ul>
+                                <li>عرض قائمة جميع المنتجات مع البحث والفلترة</li>
+                                <li>إضافة منتجات جديدة (الاسم، الوحدة، السعر، الوصف)</li>
+                                <li>تعديل وحذف المنتجات الموجودة</li>
+                                <li>عرض سعر كل منتج</li>
+                            </ul>
+                        </div>
+
+                        <div class="lecture-description">
+                            <p><strong>إدارة الفواتير</strong></p>
+                            <ul>
+                                <li>عرض جميع الفواتير مع البحث والفلترة</li>
+                                <li>البحث برقم الفاتورة، المسوق، أو المحل</li>
+                                <li>إنشاء، تعديل، وحذف الفواتير</li>
+                                <li>عرض تفاصيل الفاتورة (المنتجات، الكميات، الأسعار، الإجمالي)</li>
+                            </ul>
+                        </div>
+
+                        <div class="lecture-description">
+                            <p><strong>إدارة المسوقين والبضاعة</strong></p>
+                            <ul>
+                                <li>عرض قائمة المسوقين مع معلوماتهم</li>
+                                <li>متابعة إجمالي البضاعة والفواتير لكل مسوق</li>
+                                <li>تسليم وترجيع البضاعة للمسوقين</li>
+                                <li>البحث والفلترة حسب الاسم أو رقم الهاتف</li>
+                            </ul>
+                        </div>
+
+                        <div class="lecture-description">
+                            <p><strong>إدارة ديون المحلات والمستخدمين</strong></p>
+                            <ul>
+                                <li>عرض ديون المحلات مع الإجمالي، المدفوع، والمتبقي</li>
+                                <li>إضافة وتعديل دفعات المحلات</li>
+                                <li>عرض سجل الديون والدفعات</li>
+                                <li>إدارة المستخدمين (إضافة، تعديل، حذف، وتحديد الصلاحيات)</li>
+                            </ul>
+                        </div>
+
+                        <div class="lecture-stats">
+
+                            <div class="stat-item">
+                                <span class="stat-number">كامل</span>
+                                <span class="stat-label">صلاحيات الوصول</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أمين المخزن -->
+                <div class="lecture-card" id="storekeeper">
+                    <div class="lecture-header">
+                        <h2>حساب أمين المخزن<br><span class="subtitle-en">(Storekeeper)</span></h2>
+                        <h3>إدارة العمليات التشغيلية</h3>
+                    </div>
+                    <div class="lecture-content">
+                        <div class="lecture-description">
+                            <p><strong>الصلاحيات الأساسية</strong></p>
+                            <ul>
+                                <li>إدارة المنتجات (إضافة، تعديل، حذف، عرض)</li>
+                                <li>إدارة الفواتير (إنشاء، تعديل، حذف، عرض)</li>
+                                <li>إدارة المسوقين والبضاعة (تسليم، ترجيع)</li>
+                                <li>إدارة ديون المحلات (عرض، إضافة دفعات، تعديل)</li>
+                                <li>عرض لوحة التحكم والإحصائيات</li>
+                            </ul>
+                        </div>
+
+                        <div class="lecture-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">مرتفع</span>
+                                <span class="stat-label">مستوى الصلاحيات</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">تشغيلي</span>
+                                <span class="stat-label">نوع المهام</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- المسوق -->
+            <div class="lectures-grid">
+                <div class="lecture-card" id="marketer">
+                    <div class="lecture-header">
+                        <h2>حساب المسوق (Marketer)</h2>
+                        <h3>إدارة المبيعات والمخزون الشخصي</h3>
+                    </div>
+                    <div class="lecture-content">
+                        <div class="lecture-description">
+                            <p><strong>إدارة الفواتير</strong></p>
+                            <ul>
+                                <li>عرض فواتيره فقط (الفواتير التي أنشأها)</li>
+                                <li>إنشاء فواتير جديدة للمحلات</li>
+                                <li>تعديل وحذف فواتيره الخاصة</li>
+                                <li>البحث في الفواتير برقم الفاتورة أو المحل</li>
+                                <li>تصدير الفواتير بصيغة PDF</li>
+                            </ul>
+                        </div>
+
+                        <div class="lecture-description">
+                            <p><strong>إدارة المخزون الخاص</strong></p>
+                            <ul>
+                                <li>عرض المخزون الشخصي من المنتجات</li>
+                                <li>عرض الكمية المتوفرة لكل منتج وسعره</li>
+                                <li>عرض إجمالي قيمة المخزون</li>
+                                <li>متابعة حركة المخزون (ما تم بيعه وما تبقى)</li>
+                            </ul>
+                        </div>
+
+                        <div class="lecture-description">
+                            <p><strong>الأرباح والتقارير</strong></p>
+                            <ul>
+                                <li>عرض إجمالي البضاعة المباعة</li>
+                                <li>عرض تفاصيل كل منتج مباع (الاسم، السعر، الكمية)</li>
+                                <li>عرض إجمالي قيمة المبيعات</li>
+                                <li>تقارير تفصيلية عن الأرباح</li>
+                            </ul>
+                        </div>
+
+                        <div class="lecture-description">
+                            <p><strong>مزايا إضافية</strong></p>
+                            <ul>
+                                <li>واجهة متجاوبة تعمل على الهواتف والأجهزة اللوحية</li>
+                                <li>إنشاء الفواتير بسهولة مع اختيار المنتجات من المخزون المتاح</li>
+                                <li>التحقق التلقائي من توفر الكمية قبل البيع</li>
+                                <li>حساب الإجمالي تلقائياً عند إضافة المنتجات</li>
+                            </ul>
+                        </div>
+
+                        <div class="lecture-stats">
+
+                            <div class="stat-item">
+                                <span class="stat-number">مبيعات</span>
+                                <span class="stat-label">طبيعة الحساب</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="section-separator">
+
+            <!-- التقنيات المستخدمة -->
+            <section id="tech" class="info-section" style="margin-bottom: 60px;">
+                <h2>التقنيات المستخدمة</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-icon">🖥️</div>
+                        <h3>تطوير الواجهة والخلفية</h3>
+                        <p>
+                            <strong>Backend:</strong> Laravel 11<br>
+                            <strong>Frontend:</strong> Tailwind CSS, JavaScript
+                        </p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">💾</div>
+                        <h3>قاعدة البيانات والتقارير</h3>
+                        <p>
+                            <strong>Database:</strong> MySQL<br>
+                            <strong>PDF Generation:</strong> DomPDF<br>
+                            <strong>Arabic Support:</strong> ArPHP Library
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script>
+        function setActive(element) {
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            element.classList.add('active');
+
+            // تمرير سلس للقسم
+            const targetId = element.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+
+            // إغلاق القائمة عند النقر على عنصر في الهاتف
+            if (window.innerWidth <= 768) {
+                closeSidebar();
+            }
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('active');
+        }
+
+        function closeSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.remove('active');
+        }
+
+        // إغلاق القائمة عند تغيير حجم الشاشة
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 768) {
+                closeSidebar();
+            }
+        });
+
+        // تحكم في إظهار/إخفاء header عند التمرير
+        let lastScrollTop = 0;
+        const header = document.querySelector('.mobile-header');
+
+        document.querySelector('.main-content').addEventListener('scroll', function () {
+            if (window.innerWidth <= 768) {
+                const scrollTop = this.scrollTop;
+
+                if (scrollTop > lastScrollTop && scrollTop > 190) {
+                    header.classList.add('hidden');
+                } else {
+                    header.classList.remove('hidden');
+                }
+
+                lastScrollTop = scrollTop;
+            }
+        });
+
+        // تبديل الوضع
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const themeIcons = document.querySelectorAll('.theme-icon');
+            const isLight = document.body.classList.contains('light-mode');
+            themeIcons.forEach(icon => {
+                icon.textContent = isLight ? '☀️' : '🌙';
+            });
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        }
+
+        // تحميل الوضع المحفوظ
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-mode');
+            document.querySelectorAll('.theme-icon').forEach(icon => {
+                icon.textContent = '☀️';
+            });
+        }
+    </script>
+</body>
+
+</html>
